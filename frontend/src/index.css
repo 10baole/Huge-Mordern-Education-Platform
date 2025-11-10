@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* ✅ GIẢI PHÁP CUỐI CÙNG - Fix scrollbar layout shift */
+
+/* Force scrollbar luôn hiển thị */
+html {
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+/* Đảm bảo body và root không bị overflow */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fix cho root element */
+#root {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Custom scrollbar (tùy chọn - làm đẹp hơn) */
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 8px;
+  border: 4px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #888 #f1f1f1;
+}
+
+/* Box sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Đảm bảo không có element nào overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}

@@ -1,0 +1,9 @@
+# 1. Force the stable, CPU-only version of PyTorch
+torch --index-url https://download.pytorch.org/whl/cpu
+
+# 2. All our other libraries
+fastapi
+uvicorn[standard]
+numpy
+pandas
+sentence-transformers
